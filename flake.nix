@@ -19,6 +19,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Independent vendor baseline; shared Klipper integration comes later.
+    u1-klipper = {
+      url = "github:Snapmaker/u1-klipper/ec74215dee209a47fcde0f5db42894fd1d4f2532";
+      flake = false;
+    };
+
     # Klipper plugins
     cartographer-klipper = {
       url = "github:Cartographer3D/cartographer-klipper/master";
@@ -116,6 +122,12 @@
       klipper.nixosModules.host-mcu
     ];
   in {
+    # Offline U1 artifacts. Not a system image or an install/flash mechanism.
+    packages.x86_64-linux = import ./packages/u1.nix {
+      pkgs = import nixpkgs {system = "x86_64-linux";};
+      src = inputs.u1-klipper;
+    };
+
     # NixOS configurations for Raspberry Pi 4 and 5
     nixosConfigurations = {
       "printer-pi-4" = nixos-raspberrypi.lib.nixosSystem {
