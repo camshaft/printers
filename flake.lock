@@ -314,7 +314,8 @@
         "nixos-generators": "nixos-generators",
         "nixos-hardware": "nixos-hardware",
         "nixos-raspberrypi": "nixos-raspberrypi",
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": "nixpkgs_2",
+        "u1-klipper": "u1-klipper"
       }
     },
     "rust-overlay": {
@@ -335,6 +336,23 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "u1-klipper": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797390403,
+        "narHash": "sha256-mxpX2Ex/4PgaYQq2Mk/ZxzL8mlnlZjOWM2D1M7HIlJM=",
+        "owner": "Snapmaker",
+        "repo": "u1-klipper",
+        "rev": "ec74215dee209a47fcde0f5db42894fd1d4f2532",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Snapmaker",
+        "repo": "u1-klipper",
+        "rev": "ec74215dee209a47fcde0f5db42894fd1d4f2532",
         "type": "github"
       }
     }
